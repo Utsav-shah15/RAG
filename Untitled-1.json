@@ -1,0 +1,30 @@
+"matches": [
+    {
+      "id": "chunk-0",
+      "score": 0.703087687,
+      "values": [],
+      "metadata": {
+        "content": "3IT31 SmartStay\n1\nSMARTSTAY – PROJECT REPORT (Modules Logic + Test Cases)\nSmartStay is a full-stack accommodation rental platform that enables\nusers to discover, book, and review property listings. It features role-\nbased access for owners and guests, real-time city chat, interactive map\nintegration, and a complete booking lifecycle with payment simulation.\n1. Authentication Module\n1.1User visits `/signup` and fills registration form (First Name, Last Name,\nContact, Email, Username, Password, Confirm Password)\n1.2Password validation:\n• Minimum 8 characters\n• Must start with a letter\n• Must contain a number and a special character\n• Password and Confirm Password must match (real-time check)\n1.3Password stored securely using hashing (passport-local-mongoose / bcrypt)\n1.4Login Process:\n• Check if username exists in database\n• Compare hashed password using passport's authenticate method\n• 1 On success → create session"
+      }
+    },
+    {
+      "id": "chunk-9",
+      "score": 0.677304626,
+      "values": [],
+      "metadata": {
+        "content": "3IT31 SmartStay\n7\n4. Reviews Module\n4.1Logged-in user submits a review on a listing detail page\n4.2Input:\n• Star rating (1–5)\n• Written comment/review text\n4.3Review stored and linked to:\n• Listing (via `listing. Reviews` array)\n• Author (via `review. Author`)\n4.4Reviews displayed on listing detail page with:\n• Author name\n• Star rating\n• Comment text\n• Timestamp\n4.5Delete review:\n• Only the original author can delete their own review (`isAuthor`\nmiddleware)\n• Deleting a listing removes all its associated reviews (cascade via post\nmiddleware)\nTest cases:\nTC ID Scenario Input Expected Output\nTC27 Submit Review Valid rating+\nComment\nReview Saved,\nDisplayed on\nListing\nTC28 Review Without\nLogin\nGuest Submits Redirect to Login\nTC29 Missing Rating No stars Selected Validation Error\nTC30 Delete Own\nReview\nAuthor Clicks\nDelete\nReview Removed\nTC31 Delete Others\nReview\nNon-Author tries\nDelete\nAccess Denied"
+      }
+    },
+    {
+      "id": "chunk-8",
+      "score": 0.670540392,
+      "values": [],
+      "metadata": {
+        "content": "3IT31 SmartStay\n6\nTest Cases:\nTC ID Scenario Input Excepted Output\nTC18 Valid Booking Valid Dates Booking Created\nwith status\npending\nTC19 SameDay Check-\nin/out\nEqual Dates Validation error\nTC20 Booking without\nlogin\nGuest Clicks\nbook\nRedirect to Login\nTC21 Book Own\nListing\nOwner Books\nown listing\nBooking Blocked\nTC22 Payment (Mock) Click “pay now” Status=Confirmed\nPayment Record\nCreated\nTC23 Booking Hold\nExpire\nNo Payment in\nTime\nBooking Auto-\nExpired\nTC24 Owner Accepts\nBooking\nAccept Button Status=Accepted\nTC25 Owner Rejects\nBooking\nReject Button Status=Rejected,\nFlash message\nTC26 View My\nBookings\nLogged-in User All booking with\nstatus shown"
+      }
+    }
+  ],
+  "namespace": "__default__",
+  "usage": {
+    "readUnits": 1
+  }
